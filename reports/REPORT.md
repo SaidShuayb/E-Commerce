@@ -12,5 +12,10 @@
 - O'tish chegarasi (relative, baseline*0.9): 0.1611. A'lo chegarasi (baseline*0.82): 0.1468.
 - Coverage = 1.0 (88/88 valid, 0 extra, 0 invalid).
 
+## Birinchi ML (run 39)
+- Model: lgbm_v1, train cutoff 2026-07-13, test 2026-07-20 .. 2026-09-13.
+- eval.score_run(39) natijasi: score = 908.07 (GMV WAPE = 0.232), status = below_pass.
+- LightGBM GMV WAPE 0.232 < baseline 0.158 bo'lmagan (baseline yaxshi). orders predi scaled bo'lgan.
+
 ## Keyingi qadamlar
-- EDA, backtest (2 fold), LightGBM, 11.11 tahlili, yakuniy model, stsenariylar, testlar, taqdimot.
+- EDA to'liq, backtest jadvali + LightGBM, 11.11 tahlili, yakuniy model, budget stsenariylari, testlar, taqdimot.
