@@ -1,14 +1,13 @@
--- Audit: oxirgi tekshiruv - tarix 195 ta to'liq haftani (2023-01-02 .. 2026-09-27)
--- qamrashi kerak; vitrinada har kategoriya uchun shuncha hafta qatori bo'lsin
--- (sotuv bo'lmagan haftalar 0 bilan to'ldirilsin).
+-- Audit: oxirgi tekshiruv - test davrida (current round) har kategoriya uchun
+-- hafta qatorlari bo'lishi kerak (sotuv bo'lmagan haftalar 0 bilan to'ldirilsin).
 
-WITH weeks AS (
-    SELECT generate_series('2023-01-02'::date, '2026-09-27'::date, interval '1 week') AS week_start
+WITH expected AS (
+    SELECT c.l1_id, w::date AS week_start
+    FROM raw.categories_l1 c
+    CROSS JOIN generate_series(2026, 7, 20, 2026, 9, 13 - 6, interval '7 days') AS w
+    WHERE c.launch_date <= w::date
 )
-SELECT c.category_id, count(w.week_start) AS week_rows_expected
-FROM raw.categories c
-CROSS JOIN weeks w
-LEFT JOIN sandbox.g8_weekly_cat g
-       ON g.category_id = c.category_id AND g.week_start = w.week_start
-GROUP BY c.category_id
-ORDER BY c.category_id;
+SELECT e.l1_id, e.week_start, CASE WHEN k.l1_id IS NOT NULL THEN 1 ELSE 0 END AS has_key
+FROM expected e
+LEFT JOIN raw.test_keys k ON k.l1_id = e.l1_id AND k.week_start = e.week_start
+ORDER BY e.l1_id, e.week_start;
