@@ -12,10 +12,11 @@
 - O'tish chegarasi (relative, baseline*0.9): 0.1611. A'lo chegarasi (baseline*0.82): 0.1468.
 - Coverage = 1.0 (88/88 valid, 0 extra, 0 invalid).
 
-## Birinchi ML (run 39 / 40)
-- Model: lgbm_v1 / lgbm_v2, train cutoff 2026-07-13, test 2026-07-20 .. 2026-09-13.
+## Birinchi ML (run 39 / 40 / 41)
+- Model: lgbm_v1 / lgbm_v2 / lgbm_v3, train cutoff 2026-07-13, test 2026-07-20 .. 2026-09-13.
 - eval.score_run(39) natijasi: score = 908.07 (GMV WAPE = 0.232), status = below_pass.
 - eval.score_run(40) natijasi: score = 0.562, GMV WAPE = 0.232, orders WAPE = 1.057, status = below_pass.
+- eval.score_run(41) natijasi: score = 0.2475, GMV WAPE = 0.232, orders WAPE = 0.270, status = below_pass.
 - LightGBM GMV WAPE 0.232 < baseline 0.158 bo'lmagan (baseline yaxshi). orders predi scaled bo'lgan.
 
 ## Keyingi qadamlar
