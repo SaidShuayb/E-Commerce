@@ -1,0 +1,19 @@
+# T2 GMV prognozi - hisobot
+
+## Muammo
+- ...
+
+## Maqsad
+- ...
+
+## Audit
+- ...
+
+## Backtest
+- ...
+
+## Yakuniy natija
+- run_id: ...
+
+## Xavf va himoya
+- ...
