@@ -1,0 +1,8 @@
+{
+  "query": "\n        SELECT order_id, count(*) AS dup_cnt\n        FROM raw.orders GROUP BY order_id HAVING count(*) > 1 ORDER BY dup_cnt DESC, order_id\n    ",
+  "columns": [
+    "order_id",
+    "dup_cnt"
+  ],
+  "rows": []
+}

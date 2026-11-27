@@ -1,0 +1,11 @@
+{
+  "query": "\n        SELECT count(*) AS unmapped_products_cnt\n        FROM raw.products p\n        LEFT JOIN raw.category_tree t ON t.l2_id = p.l2_id AND t.valid_from <= (SELECT as_of FROM raw.current_round)\n        LEFT JOIN raw.categories_l1 c ON c.l1_id = t.l1_id\n        WHERE c.l1_id IS NULL\n    ",
+  "columns": [
+    "unmapped_products_cnt"
+  ],
+  "rows": [
+    [
+      0
+    ]
+  ]
+}

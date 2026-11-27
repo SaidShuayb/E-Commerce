@@ -1,0 +1,40 @@
+{
+  "query": "\n        SELECT status, count(*) AS n_events, count(DISTINCT order_id) AS n_orders\n        FROM raw.order_status_events GROUP BY status ORDER BY status\n    ",
+  "columns": [
+    "status",
+    "n_events",
+    "n_orders"
+  ],
+  "rows": [
+    [
+      "cancelled",
+      60875,
+      60672
+    ],
+    [
+      "created",
+      726764,
+      724652
+    ],
+    [
+      "delivered",
+      659493,
+      657587
+    ],
+    [
+      "paid",
+      696302,
+      694188
+    ],
+    [
+      "returned",
+      32322,
+      32233
+    ],
+    [
+      "shipped",
+      663778,
+      661834
+    ]
+  ]
+}
