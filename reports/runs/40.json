@@ -1,0 +1,26 @@
+{
+  "run_id": "40",
+  "model": "lgbm_v2",
+  "fold_scores": [
+    {
+      "fold_id": 2,
+      "train_cutoff": "2026-07-13",
+      "test_start": "2026-07-20",
+      "test_end": "2026-09-13",
+      "score": null
+    }
+  ],
+  "score_run": {
+    "run_id": 40,
+    "round_id": 2,
+    "coverage": 1.0,
+    "score": 0.562163,
+    "wape_gmv": 0.232332,
+    "wape_orders": 1.056908,
+    "status": "below_pass",
+    "baseline_score": 0.179018,
+    "pass_threshold": 0.1611162,
+    "excellent_threshold": 0.14679476,
+    "improvement_vs_baseline": -2.1402596386955497
+  }
+}

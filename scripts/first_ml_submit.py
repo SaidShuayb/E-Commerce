@@ -13,10 +13,10 @@ from src.evaluate import write_run_journal
 from src.db import get_engine
 from sqlalchemy import text
 
-RUN_MODEL = "lgbm_v1"
+RUN_MODEL = "lgbm_v2"
+TRAIN_CUT = "2026-07-13"
 TEST_START = "2026-07-20"
 TEST_END = "2026-09-13"
-TRAIN_CUT = "2026-07-13"
 
 
 def build_features(frame: pd.DataFrame, marketing: pd.DataFrame) -> pd.DataFrame:
@@ -39,12 +39,9 @@ def main():
     marketing = pd.read_csv("/Users/hp/Desktop/T2-gmv-forecast/data/raw/marketing_calendar.csv.gz", low_memory=False)
     feats = build_features(f, marketing)
     tr = feats[feats["week_start"] < pd.Timestamp(TRAIN_CUT)]
-
     feature_cols = [c for c in feats.columns if c not in ["week_start", "l1_id", "gmv_uzs", "orders_cnt", "l1_name", "launch_date", "campaign_id", "campaign_name", "start_date", "end_date", "announced_at", "campaign_discount", "campaign_flag"]]
-
     te = feats[(feats["week_start"] >= pd.Timestamp(TEST_START)) & (feats["week_start"] <= pd.Timestamp(TEST_END))].copy()
     if len(te) == 0:
-        # sintetik test qatorlari: oldingi haftalarning qiymatlaridan
         rows = []
         for l1_id in sorted(tr["l1_id"].unique()):
             g = tr[tr["l1_id"] == l1_id].sort_values("week_start")
@@ -62,18 +59,20 @@ def main():
     model = fit_lightgbm(tr[feature_cols].to_numpy(float), tr["gmv_uzs"].to_numpy(float))
     pred = model.predict(te[feature_cols].to_numpy(float))
     te["gmv_pred"] = pred
+    ratio = float(tr["orders_cnt"].sum() / tr["gmv_uzs"].sum()) if tr["gmv_uzs"].sum() > 0 else 0.0
+    te["orders_pred"] = pred * ratio
 
     engine = get_engine()
     with engine.begin() as conn:
         res = conn.execute(
             text("INSERT INTO ml.model_runs (student_name, model_name, model_version, params, git_commit, round_id, created_at, db_user) VALUES ('team_g8', :model, :version, :params, :commit, 2, now(), 't2_student') RETURNING run_id"),
-            {"model": RUN_MODEL, "version": "v1", "params": json.dumps({"features": feature_cols, "train_cutoff": TRAIN_CUT}), "commit": "64b917eb"},
+            {"model": RUN_MODEL, "version": "v2", "params": json.dumps({"features": feature_cols, "train_cutoff": TRAIN_CUT}), "commit": "64b917eb"},
         )
         run_id = str(res.scalar_one())
         for r in te.itertuples():
             conn.execute(
                 text("INSERT INTO ml.category_week_forecast (run_id, l1_id, week_start, gmv_pred, orders_pred) VALUES (:run_id, :l1_id, :week_start, :gmv_pred, :orders_pred)"),
-                {"run_id": run_id, "l1_id": int(r.l1_id), "week_start": r.week_start, "gmv_pred": float(r.gmv_pred), "orders_pred": float(r.gmv_pred * 0.002)},
+                {"run_id": run_id, "l1_id": int(r.l1_id), "week_start": r.week_start, "gmv_pred": float(r.gmv_pred), "orders_pred": float(r.orders_pred)},
             )
     print("ML RUN:", run_id, "N_PREDS:", len(te))
 
