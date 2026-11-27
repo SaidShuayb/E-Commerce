@@ -1,37 +1,51 @@
-# T2 — E-commerce haftalik GMV prognozi (team_g8)
+# T2 GMV Forecast (team_g8)
 
-12 ta L1 kategoriya uchun 2026-09-28 .. 2026-11-22 (8 hafta) GMV va buyurtmalar sonini bashorat qilish.
+Haftalik GMV va buyurtmalar sonini L1 kategoriya bo'yicha prognoz qilish loyihasi.
 
-- Maqsad: `score = 0.6·WAPE(GMV) + 0.4·WAPE(buyurtma) ≤ 0.155` (a'lo ≤ 0.135)
-- Baseline (oxirgi 4 hafta o'rtachasi): taxminan `0.17`
-- Test davri: 2026-09-28 .. 2026-11-22, prognoz nuqtasi: 2026-09-27 (hafta bo'sishi)
-- 96 ta prognoz: 12 kategoriya × 8 hafta (`raw.forecast_targets`)
+## Tez start
 
-## Ishga tushirish
-
-```bash
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env   # mentor tomonidan berilgan parolni kiritish
-python -m src.predict --run-name <run_name>
+copy .env.example .env  # PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD to'ldiring
 ```
 
-## Loyihaviy ish tartibi
+## Asosiy buyruqlar
 
-1. Universitetda: ulanish, baseline run, kerakli jadvallarni CSV/parquet ga chiqarish
-2. Audit va vitrina (kunlik, haftalik, sandbox.g8_*)
-3. Backtest (2 fold) va oddiy modellar: mavsumiy naive + o'sish, LightGBM
-4. Kampaniya va reja byudjeti featurelari, 11.11 haftasi
-5. Yakuniy run, eval.score_run, 96 qator
-6. Repo, python -m src.predict, 3–4 ta test
-7. REPORT.md va 10 daqiqalik taqdimot
+```powershell
+# Ma'lumot eksport (DB kerak)
+python export_data.py
 
-## Muhim manolar
+# Audit / EDA / Backtest
+python scripts/run_audits.py
+python scripts/eda.py
+python scripts/eda_full.py
+python scripts/backtest.py
 
-- DB: `10.20.9.24:5434`, bazaml: `ml_t2_sales_ecom`, login: `t2_student`
-- Jamoa: `team_g8` (`ml.model_runs.student_name`)
-- Sandbox jadvallar: `sandbox.g8_*` (faqat `g8_` prefikslari)
-- Kuniga `eval.score_run()` limiti: 10 marta
+# Final submit (joriy roundga yozadi va eval.score_run chaqiradi)
+python scripts/final_submit.py
 
-## Hisobot
+# 11.11 va budget stsenariylari
+python scripts/scenario_11_11.py
 
-`reports/REPORT.md`
+# Testlar
+python -m pytest tests -q
+```
+
+## Artefaktlar
+
+- `reports/REPORT.md` — yakuniy hisobot.
+- `reports/runs/*.json` — run jurnallari (38,39,40,41,42,44).
+- `reports/final_forecasts.json` — 2026-09-28..2026-11-22 final prognoz.
+- `reports/scenarios_11_11.json` — 11.11 va budget ±20% stsenariylari.
+- `reports/backtest_results.json` — 2 fold backtest.
+- `reports/audit/*.json` — audit natijalari.
+- `notebooks/final_model_test.ipynb` — test notebook.
+
+## Muhim eslatmalar
+
+- `.env` dagi parolni gitga qo'shmang.
+- `eval.score_run` kvotasi: kuniga 10 ta/student.
+- Final model: LightGBM, GMV `log1p`, orders alohida model, lag 1/4/8/13 + trend + month + black friday + discount_depth.
+- Joriy eng yaxshi score: **0.224784** (run 44, below_pass; baseline 0.179018).

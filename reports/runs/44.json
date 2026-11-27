@@ -1,0 +1,45 @@
+{
+  "run_id": "44",
+  "model": "lgbm_final",
+  "fold_scores": [
+    {
+      "fold_id": 2,
+      "train_cutoff": "2026-07-13",
+      "test_start": "2026-07-20",
+      "test_end": "2026-09-13",
+      "score": null
+    }
+  ],
+  "score_run": {
+    "result_id": 42,
+    "run_id": 44,
+    "round_id": 2,
+    "student_name": "team_g8",
+    "scored_at": "2026-11-27 15:25:31.790511+00:00",
+    "scored_by": "t2_student",
+    "accepted": true,
+    "coverage": 1.0,
+    "primary_metric": 0.224784,
+    "baseline_metric": 0.179018,
+    "improvement": -0.25565026980527095,
+    "status": "below_pass",
+    "metrics": {
+      "valid": true,
+      "metrics": {
+        "score": 0.224784,
+        "bias_gmv": 0.028328,
+        "wape_gmv": 0.194476,
+        "bias_orders": 0.165918,
+        "wape_orders": 0.270246
+      },
+      "n_extra": 0,
+      "n_valid": 88,
+      "primary": 0.224784,
+      "coverage": 1.0,
+      "n_invalid": 0,
+      "n_required": 88
+    },
+    "message": null,
+    "counts_quota": true
+  }
+}
