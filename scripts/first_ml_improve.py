@@ -57,9 +57,10 @@ def main():
         te = pd.DataFrame(rows)
 
     feature_cols = [c for c in feats.columns if c not in ["week_start", "l1_id", "gmv_uzs", "orders_cnt", "l1_name", "launch_date", "campaign_id", "campaign_name", "start_date", "end_date", "announced_at", "campaign_discount", "campaign_flag"]]
-    gmv_model = fit_lightgbm(tr[feature_cols].to_numpy(float), tr["gmv_uzs"].to_numpy(float))
+    gmv_model = fit_lightgbm(tr[feature_cols].to_numpy(float), np.log1p(tr["gmv_uzs"].to_numpy(float)))
     ord_model = fit_lightgbm(tr[feature_cols].to_numpy(float), tr["orders_cnt"].to_numpy(float))
-    pred_gmv = gmv_model.predict(te[feature_cols].to_numpy(float))
+    log_pred = gmv_model.predict(te[feature_cols].to_numpy(float))
+    pred_gmv = np.expm1(log_pred)
     pred_ord = ord_model.predict(te[feature_cols].to_numpy(float))
     te["gmv_pred"] = pred_gmv
     te["orders_pred"] = pred_ord

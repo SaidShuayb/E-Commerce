@@ -26,8 +26,11 @@
 
 ## Baseline va ML
 - Baseline run 38: score = **0.179**, WAPE_GMV = 0.158, WAPE_ORD = 0.210, below_pass.
-- ML run 39/40/41: GMV WAPE ≈ **0.232**, orders WAPE ≈ 0.27–1.06, score lar: 908 / 0.562 / 0.2475, all below_pass.
-- Eng yaxshi ML natija hali baseline (0.179) dan yaxshi bo'lmagan.
+- ML run 39: score = 908.07 (GMV WAPE = 0.232), below_pass.
+- ML run 40: score = 0.562, GMV WAPE = 0.232, orders WAPE = 1.057, below_pass.
+- ML run 41: score = 0.2475, GMV WAPE = 0.232, orders WAPE = 0.270, below_pass.
+- ML run 42: score = 0.2248, GMV WAPE = 0.1945, orders WAPE = 0.270, below_pass (log GMV bilan yaxshilandi).
+- Eng yaxshi GMV WAPE: **0.1945** (run 42). Hali baseline (0.179) dan yaxshi emas.
 
 ## Keyingi qadamlar
 - Yaxshilangan LightGBM / Ridge bilan yaxshi ML run (≤0.155).
